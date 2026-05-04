@@ -1,10 +1,10 @@
-import Hello from "./components/Hello"
+import LoginScreen from "./components/LoginScreen"
 
 function App() {
  
   return (
     <>
-      
+      <LoginScreen />
     </>
   )
 }
