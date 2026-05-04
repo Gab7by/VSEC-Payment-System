@@ -4,6 +4,7 @@ import { GraduationCap, Mail, Lock } from 'lucide-react';
 import { Button } from './ui/button';
 import { Input } from './ui/input';
 import { Label } from './ui/label';
+import vsecLogo from '../assets/vsec_logo.png';
 
 export default function LoginScreen() {
   const navigate = useNavigate();
@@ -28,41 +29,52 @@ export default function LoginScreen() {
       <div className="w-full max-w-[390px]">
         {/* Logo and Header */}
         <div className="text-center mb-12">
-          <div className="inline-flex items-center justify-center w-20 h-20 bg-[#16A34A] rounded-3xl mb-6">
-            <GraduationCap className="w-12 h-12 text-white" />
+            <style>{`
+                .spin-vertical{
+                animation: spinY 5s linear infinite;
+                transform-style: preserve-3d;
+                will-change: transform;
+                }
+                @keyframes spinY {
+                from { transform: rotateY(0deg); }
+                to   { transform: rotateY(360deg); }
+                }
+            `}</style>
+          <div className="inline-flex items-center justify-center w-20 h-20 rounded-3xl mb-6">
+            <img src={vsecLogo} alt="VSEC Logo" className="h-20 max-auto spin-vertical" />
           </div>
-          <h1 className="text-3xl font-semibold text-gray-900 mb-2">Welcome Back</h1>
-          <p className="text-gray-600">Sign in to your account</p>
+          <h1 className="text-3xl font-semibold text-[#D4AF37] mb-2">Welcome Back</h1>
+          <p className="text-[#D4AF37]">Sign in to your account</p>
         </div>
 
         {/* Login Form */}
         <form onSubmit={handleLogin} className="space-y-6">
           <div className="space-y-2">
-            <Label htmlFor="email" className="text-gray-700">Email / Student ID</Label>
+            <Label htmlFor="email" className="text-[#D4AF37]">Email / Student ID</Label>
             <div className="relative">
-              <Mail className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-400" />
+              <Mail className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-[#D4AF37]" />
               <Input
                 id="email"
                 type="text"
                 placeholder="Enter your email or student ID"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
-                className="pl-12 h-14 bg-white border border-gray-200 rounded-xl"
+                className="pl-12 h-14 bg-white border border-[#D4AF37] rounded-xl"
               />
             </div>
           </div>
 
           <div className="space-y-2">
-            <Label htmlFor="password" className="text-gray-700">Password</Label>
+            <Label htmlFor="password" className="text-[#D4AF37]">Password</Label>
             <div className="relative">
-              <Lock className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-400" />
+              <Lock className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-[#D4AF37]" />
               <Input
                 id="password"
                 type="password"
                 placeholder="Enter your password"
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
-                className="pl-12 h-14 bg-white border border-gray-200 rounded-xl"
+                className="pl-12 h-14 bg-white border border-[#D4AF37] rounded-xl"
               />
             </div>
           </div>
@@ -70,7 +82,7 @@ export default function LoginScreen() {
           <div className="text-right">
             <button
               type="button"
-              className="text-[#16A34A] text-sm font-medium hover:underline"
+              className="text-black text-sm font-medium hover:underline"
             >
               Forgot Password?
             </button>
@@ -78,7 +90,7 @@ export default function LoginScreen() {
 
           <Button
             type="submit"
-            className="w-full h-14 bg-[#16A34A] hover:bg-[#15803D] text-white rounded-xl text-base"
+            className="w-full h-14 bg-[#0B3D91] hover:bg-[#0B3D50] text-white rounded-xl text-base"
           >
             Login
           </Button>
